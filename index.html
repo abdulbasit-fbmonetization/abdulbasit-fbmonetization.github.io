@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Class Replays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="api.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 42 42"><circle cx="21" cy="21" r="20" fill="#fff"/><path d="M21 8a13 13 0 1 1-12.3 8.8" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/><path d="M5 12l4 6 6-4" fill="none" stroke="#ff5a36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 15l9 6-9 6z" fill="#0b5d5b"/></symbol></svg>
+
+<!-- Login -->
+<div class="gate" id="gate" hidden>
+  <form class="gbox" id="gateForm">
+    <svg class="logo" style="width:48px;height:48px"><use href="#logo"/></svg>
+    <h2 data-brand>Replay Room</h2>
+    <p>Class miss ho gayi? Mentor ki taraf se mila hua apna personal code likhein.</p>
+    <label class="l" for="code">Aap ka code</label>
+    <input class="in" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Jaise: K7M2QX" required>
+    <button class="btn acc" type="submit" id="goBtn">Andar jayein</button>
+    <div class="err" id="gateErr" role="alert"></div>
+    <p id="gateDemo" hidden style="margin-top:6px"><span class="demo">Demo: code DEMO01 likhein</span></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="logo"><use href="#logo"/></svg>
+      <div><b data-brand>Replay Room</b><small data-sub></small></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="pill" id="hello"></span>
+      <button class="pill" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.main{padding-block:24px 44px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{overflow:hidden;box-shadow:0 10px 30px rgba(11,93,91,.12)}
+.screen{position:relative;aspect-ratio:16/9;background:#071413;user-select:none;-webkit-user-select:none}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cfe5e2;padding:20px}
+.ph svg{width:64px;height:64px;margin:0 auto 10px;display:block}
+.shield{position:absolute;z-index:3;background:transparent}
+.wm{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.wm i{position:absolute;font:600 clamp(11px,1.6vw,15px) Inter,sans-serif;color:#fff;opacity:.14;transform:rotate(-18deg);white-space:nowrap;text-shadow:0 0 2px #000}
+.wm b{position:absolute;font:600 clamp(11px,1.5vw,14px) Inter,sans-serif;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px;opacity:.75;white-space:nowrap;transition:left 1.2s ease,top 1.2s ease}
+.screen.theater{position:fixed;inset:0;z-index:50;aspect-ratio:auto;width:100vw;height:100vh}
+.fsx{position:absolute;z-index:4;top:10px;left:10px;display:none}
+.screen.theater .fsx{display:block}
+.meta{display:flex;gap:18px;align-items:center;padding:18px 20px;flex-wrap:wrap}
+.meta h2{font-size:clamp(21px,2.5vw,27px)}
+.meta .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.ring{width:84px;height:84px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 14px/1.1 Outfit,sans-serif}
+.ring small{display:block;font:500 11px Inter,sans-serif;color:var(--mut)}
+.side h3{font-size:20px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.side h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:44px}
+.item:hover{border-color:var(--teal)}
+.item[aria-current=true]{box-shadow:0 0 0 2px var(--acc) inset;border-color:var(--acc)}
+.item.soon{opacity:.75;cursor:default}
+.wk{font:700 13px Outfit,sans-serif;background:var(--teal);color:#fff;border-radius:10px;padding:8px 10px;text-align:center;min-width:58px}
+.soon .wk{background:var(--mut)}
+.item b{display:block;font-weight:600;line-height:1.3}
+.item .t{font-size:13px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.lft{white-space:nowrap;font-weight:600;color:var(--teal)}
+.lft.low{color:var(--acc)}
+.bar{grid-column:1/-1;height:5px;background:var(--teal2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.bar i.low{background:var(--acc)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
+</style>
+<main class="main wrap">
+  <p id="demoNote" hidden style="margin:0 0 14px"><span class="demo">Demo mode: Apps Script ka link config.js mein dalne ke baad asal classes nazar aayengi.</span></p>
+  <div class="grid">
+    <section class="card stage" aria-label="Video player">
+      <div class="screen" id="screen">
+        <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#2c5e5a" stroke-width="3"/><path d="M29 24l20 12-20 12z" fill="#ff5a36"/></svg>List mein se koi class chunein</div></div>
+      </div>
+      <div class="meta" id="meta" hidden>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--teal2)" stroke-width="8"/><circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="var(--teal)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2"/></svg>
+          <span id="ringTxt"></span>
+        </div>
+        <div style="flex:1 1 220px">
+          <h2 id="vTitle"></h2>
+          <div class="sub" id="vSub"></div>
+        </div>
+        <button class="btn ghost sm" id="fsBtn" type="button">Full screen</button>
+      </div>
+    </section>
+    <aside class="side">
+      <h3>Abhi available <small id="count"></small></h3>
+      <div class="list" id="list"><div class="empty">Load ho raha hai…</div></div>
+      <div id="soonWrap" hidden>
+        <h3 style="margin-top:22px">Jald available hongi</h3>
+        <div class="list" id="soon"></div>
+      </div>
+      <p class="muted" id="status" style="font-size:13px;margin-top:12px"></p>
+    </aside>
+  </div>
+</main>
+
+<style>
+.rules{background:var(--teal2)}
+.rules .wrap{padding-block:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.rules h3{font-size:17px;margin-bottom:4px}
+.rules p{margin:0;font-size:15px;color:var(--mut)}
+footer{padding:18px 0;font-size:13px;color:var(--mut);text-align:center}
+</style>
+<section class="rules">
+  <div class="wrap">
+    <div><h3>Waqt ki pabandi</h3><p>Har recording sirf diye gaye waqt tak chalti hai, phir khud band ho jati hai. Countdown dekh kar waqt par dekh lein.</p></div>
+    <div><h3>Aap ka naam video par hai</h3><p>Har video par aap ka naam aur number likha aata hai. Recording ya share karne par pata chal jata hai ke kis ne ki, aur access band ho jata hai.</p></div>
+    <div><h3>Masla aa raha hai?</h3><p id="help">Page refresh karein ya Wi‑Fi badal kar dekhein. Phir bhi masla ho to mentor ko message karein.</p></div>
+  </div>
+</section>
+<footer class="wrap">© <span id="yr"></span> <span data-brand></span></footer>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const { esc, left, when } = RR;
+RR.brand();
+$("yr").textContent = new Date().getFullYear();
+document.title = (CONFIG.PORTAL_NAME || "Replay Room") + " – Class Replays";
+if (CONFIG.SUPPORT_WHATSAPP) $("help").textContent = "Page refresh karein. Phir bhi masla ho to WhatsApp karein: " + CONFIG.SUPPORT_WHATSAPP;
+
+let me = null, items = [], current = null, wmTimer = null;
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+
+/* ---- Light deterrents: right-click, save, view-source, dev tools shortcuts ---- */
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (k === "f12" || ((e.ctrlKey || e.metaKey) && ["s", "u", "p"].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k))) e.preventDefault();
+});
+
+async function login(code) {
+  const r = await RR.call({ action: "login", code });
+  me = { code: code.trim().toUpperCase(), name: r.name, phone: r.phone };
+  put("rr_code", me.code);
+  $("gate").hidden = true; $("app").hidden = false;
+  $("hello").textContent = "Salam, " + me.name;
+  $("demoNote").hidden = !RR.demo;
+  await load();
+}
+
+async function load() {
+  try {
+    const r = await RR.call({ action: "list", code: me.code });
+    items = r.classes;
+    $("status").textContent = "Last update: " + new Date().toLocaleTimeString([], { timeStyle: "short" });
+  } catch (err) {
+    if (/code|access/i.test(err.message)) return logout(err.message);
+    $("status").textContent = err.message;
+  }
+  render();
+  if (!current) { const f = live()[0]; if (f) play(f.id); }
+}
+
+const live = () => items.filter(v => v.state === "live" && v.end > Date.now()).sort((a, b) => b.start - a.start);
+
+function render() {
+  const now = Date.now(), L = live();
+  $("count").textContent = L.length ? L.length + " recording" : "";
+  $("list").innerHTML = L.length ? L.map(v => {
+    const ms = v.end - now, pct = Math.max(0, Math.min(100, ms / (v.end - v.start) * 100)), low = ms < 6 * RR.H ? "low" : "";
+    return `<button class="item" data-id="${esc(v.id)}" aria-current="${current === v.id}">
+      <span class="wk">${esc(v.week || "Class")}</span>
+      <span><b>${esc(v.title)}</b><span class="t">${v.date ? `<span>${esc(v.date)}</span>` : ""}<span class="lft ${low}">${left(ms)} baqi</span></span></span>
+      <span class="bar"><i class="${low}" style="width:${pct.toFixed(1)}%"></i></span></button>`;
+  }).join("") : `<div class="empty">Abhi koi recording available nahi.<br>Nayi recording open hote hi yahan nazar aayegi.</div>`;
+  const S = items.filter(v => v.state === "scheduled" && v.start > now).sort((a, b) => a.start - b.start);
+  $("soonWrap").hidden = !S.length;
+  $("soon").innerHTML = S.map(v => `<div class="item soon"><span class="wk">${esc(v.week || "Class")}</span>
+    <span><b>${esc(v.title)}</b><span class="t"><span>${esc(when(v.start))} se available</span></span></span></div>`).join("");
+  if (current) {
+    const v = items.find(x => x.id === current);
+    if (!v || v.end <= now || v.state !== "live") { current = null; clearPlayer("Is recording ka waqt khatam ho gaya hai."); }
+    else ring(v);
+  }
+}
+
+function clearPlayer(msg) {
+  clearInterval(wmTimer);
+  $("screen").className = "screen";
+  $("screen").innerHTML = `<div class="ph"><div>${esc(msg)}</div></div>`;
+  $("meta").hidden = true;
+}
+
+function ring(v) {
+  const ms = v.end - Date.now(), f = Math.max(0, Math.min(1, ms / (v.end - v.start)));
+  $("arc").style.strokeDashoffset = (226.2 * (1 - f)).toFixed(1);
+  $("arc").style.stroke = ms < 6 * RR.H ? "var(--acc)" : "var(--teal)";
+  $("ringTxt").innerHTML = `<div>${esc(left(ms))}<small>baqi</small></div>`;
+}
+
+function watermark() {
+  const tag = `${me.name} · ${me.phone || me.code}`;
+  let tiles = "";
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) tiles += `<i style="left:${c * 34 + (r % 2) * 14 - 4}%;top:${r * 26 + 6}%">${esc(tag)}</i>`;
+  return `<div class="wm">${tiles}<b id="wmMove">${esc(tag)}</b></div>`;
+}
+
+function play(id) {
+  const v = items.find(x => x.id === id); if (!v || !v.embed) return;
+  current = id;
+  const s = $("screen"), e = v.embed;
+  s.className = "screen";
+  let inner = "";
+  if (e.kind === "demo") inner = `<div class="ph"><div>Demo mode: yahan asal class ki video chalegi.<br>Upar aur darmiyan aap ka naam watermark ki tarah nazar aa raha hai.</div></div>`;
+  else inner = `<iframe src="${esc(e.src)}" title="${esc(v.title)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  // Shields: Drive ka "pop-out" button aur YouTube ka title/logo link dhak dete hain
+  const shields = e.kind === "drive" ? `<div class="shield" style="top:0;right:0;width:72px;height:64px"></div>`
+    : e.kind === "youtube" ? `<div class="shield" style="top:0;left:0;right:0;height:60px"></div><div class="shield" style="right:0;bottom:0;width:120px;height:46px"></div>` : "";
+  s.innerHTML = inner + watermark() + shields + `<button class="btn sm fsx" type="button" id="fsx">✕ Band karein</button>`;
+  $("fsx").onclick = exitFs;
+  clearInterval(wmTimer);
+  const move = () => { const b = $("wmMove"); if (b) { b.style.left = (5 + Math.random() * 60) + "%"; b.style.top = (12 + Math.random() * 70) + "%"; } };
+  move(); wmTimer = setInterval(move, 7000);
+  $("vTitle").textContent = v.title;
+  $("vSub").textContent = [v.week, v.date, "Band hogi: " + when(v.end)].filter(Boolean).join(" · ");
+  $("meta").hidden = false;
+  ring(v); render();
+  RR.call({ action: "view", code: me.code, id }).catch(() => {});
+  if (innerWidth < 900) s.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function exitFs() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  $("screen").classList.remove("theater");
+}
+$("fsBtn").onclick = () => {
+  const s = $("screen");
+  if (s.requestFullscreen) s.requestFullscreen().catch(() => s.classList.add("theater"));
+  else s.classList.add("theater");
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("screen").classList.remove("theater"); });
+
+function logout(msg) {
+  put("rr_code", null); me = null; items = []; current = null; clearPlayer("");
+  $("app").hidden = true; $("gate").hidden = false;
+  $("gateErr").textContent = typeof msg === "string" ? msg : "";
+  $("gateDemo").hidden = !RR.demo;
+}
+$("logout").onclick = () => logout();
+$("list").addEventListener("click", e => { const b = e.target.closest("button.item"); if (b) play(b.dataset.id); });
+
+$("gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("gateErr").textContent = ""; $("goBtn").disabled = true; $("goBtn").textContent = "Check ho raha hai…";
+  try { await login($("code").value); }
+  catch (err) { $("gateErr").textContent = err.message; }
+  $("goBtn").disabled = false; $("goBtn").textContent = "Andar jayein";
+});
+
+setInterval(() => { if (me) render(); }, 30e3);
+setInterval(() => { if (me) load(); }, 3 * 60e3);
+
+const saved = get("rr_code");
+if (saved) login(saved).catch(err => logout(err.message));
+else logout();
+}
+</script>
+</body>
+</html>

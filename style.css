@@ -1,0 +1,43 @@
+/* VOICE: friendly mentor, calm and clear
+   IDEA: a cinema replay ticket that tears itself after its hours run out
+   PICTURE: the class playing large with its countdown ring
+   COLOUR/TYPE: deep teal field, white, coral accent; Outfit + Inter
+   LAYOUT: player left / list right on desktop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#10201f,#e9f3f2);--mut:light-dark(#5b6e6c,#9db3b0);
+--teal:#0b5d5b;--teal2:light-dark(#e6f2f1,#13302e);--line:light-dark(#d8e6e4,#21403d);--acc:#ff5a36;--card:light-dark(#ffffff,#112523);--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--teal);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;flex:none}
+.brand b{font:800 20px/1.1 Outfit,sans-serif;display:block}
+.brand small{opacity:.8;font-size:13px}
+.pill{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-size:14px;min-height:36px}
+button.pill:hover{background:rgba(255,255,255,.24)}
+
+.btn{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:600}
+.btn.acc{background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:default}
+.in{width:100%;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+label.l{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.demo{display:inline-block;font-size:13px;background:#fff3cd;color:#6b4e00;border-radius:8px;padding:5px 10px}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:8px}
+.muted{color:var(--mut)}
+
+.gate{min-height:100vh;background:var(--teal);display:grid;place-items:center;padding:20px}
+.gbox{background:var(--card);color:var(--ink);border-radius:18px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.gbox h2{font-size:26px;margin:14px 0 6px}
+.gbox p{color:var(--mut);margin:0 0 6px;font-size:15px}
+.gbox .btn{width:100%;margin-top:14px}
+[hidden]{display:none!important}
