@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,12 +20,12 @@
   <form class="gbox" id="gateForm">
     <svg class="logo" style="width:48px;height:48px"><use href="#logo"/></svg>
     <h2 data-brand>Replay Room</h2>
-    <p>Class miss ho gayi? Mentor ki taraf se mila hua apna personal code likhein.</p>
-    <label class="l" for="code">Aap ka code</label>
-    <input class="in" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Jaise: K7M2QX" required>
-    <button class="btn acc" type="submit" id="goBtn">Andar jayein</button>
+    <p>Missed a class? Enter the personal access code your mentor gave you.</p>
+    <label class="l" for="code">Your access code</label>
+    <input class="in" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7M2QX" required>
+    <button class="btn acc" type="submit" id="goBtn">Sign in</button>
     <div class="err" id="gateErr" role="alert"></div>
-    <p id="gateDemo" hidden style="margin-top:6px"><span class="demo">Demo: code DEMO01 likhein</span></p>
+    <p id="gateDemo" hidden style="margin-top:6px"><span class="demo">Demo: use code DEMO01</span></p>
   </form>
 </div>
 
@@ -85,11 +85,11 @@
 .empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
 </style>
 <main class="main wrap">
-  <p id="demoNote" hidden style="margin:0 0 14px"><span class="demo">Demo mode: Apps Script ka link config.js mein dalne ke baad asal classes nazar aayengi.</span></p>
+  <p id="demoNote" hidden style="margin:0 0 14px"><span class="demo">Demo mode: real classes will appear once the Apps Script link is added to config.js.</span></p>
   <div class="grid">
     <section class="card stage" aria-label="Video player">
       <div class="screen" id="screen">
-        <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#2c5e5a" stroke-width="3"/><path d="M29 24l20 12-20 12z" fill="#ff5a36"/></svg>List mein se koi class chunein</div></div>
+        <div class="ph"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#2c5e5a" stroke-width="3"/><path d="M29 24l20 12-20 12z" fill="#ff5a36"/></svg>Choose a class from the list</div></div>
       </div>
       <div class="meta" id="meta" hidden>
         <div class="ring" aria-hidden="true">
@@ -104,10 +104,10 @@
       </div>
     </section>
     <aside class="side">
-      <h3>Abhi available <small id="count"></small></h3>
-      <div class="list" id="list"><div class="empty">Load ho raha hai…</div></div>
+      <h3>Available now <small id="count"></small></h3>
+      <div class="list" id="list"><div class="empty">Loading…</div></div>
       <div id="soonWrap" hidden>
-        <h3 style="margin-top:22px">Jald available hongi</h3>
+        <h3 style="margin-top:22px">Coming soon</h3>
         <div class="list" id="soon"></div>
       </div>
       <p class="muted" id="status" style="font-size:13px;margin-top:12px"></p>
@@ -124,9 +124,9 @@ footer{padding:18px 0;font-size:13px;color:var(--mut);text-align:center}
 </style>
 <section class="rules">
   <div class="wrap">
-    <div><h3>Waqt ki pabandi</h3><p>Har recording sirf diye gaye waqt tak chalti hai, phir khud band ho jati hai. Countdown dekh kar waqt par dekh lein.</p></div>
-    <div><h3>Aap ka naam video par hai</h3><p>Har video par aap ka naam aur number likha aata hai. Recording ya share karne par pata chal jata hai ke kis ne ki, aur access band ho jata hai.</p></div>
-    <div><h3>Masla aa raha hai?</h3><p id="help">Page refresh karein ya Wi‑Fi badal kar dekhein. Phir bhi masla ho to mentor ko message karein.</p></div>
+    <div><h3>Time limit</h3><p>Each recording is available only for a limited time, then it closes automatically. Check the countdown and watch it in time.</p></div>
+    <div><h3>Your name is on the video</h3><p>Every video shows your name and number. If a recording is copied or shared, we will know who did it and access will be removed.</p></div>
+    <div><h3>Having trouble?</h3><p id="help">Refresh the page or try a different connection. If it still does not work, message your mentor.</p></div>
   </div>
 </section>
 <footer class="wrap">© <span id="yr"></span> <span data-brand></span></footer>
@@ -139,7 +139,7 @@ const { esc, left, when } = RR;
 RR.brand();
 $("yr").textContent = new Date().getFullYear();
 document.title = (CONFIG.PORTAL_NAME || "Replay Room") + " – Class Replays";
-if (CONFIG.SUPPORT_WHATSAPP) $("help").textContent = "Page refresh karein. Phir bhi masla ho to WhatsApp karein: " + CONFIG.SUPPORT_WHATSAPP;
+if (CONFIG.SUPPORT_WHATSAPP) $("help").textContent = "Refresh the page. If it still does not work, WhatsApp: " + CONFIG.SUPPORT_WHATSAPP;
 
 let me = null, items = [], current = null, wmTimer = null;
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -158,7 +158,7 @@ async function login(code) {
   me = { code: code.trim().toUpperCase(), name: r.name, phone: r.phone };
   put("rr_code", me.code);
   $("gate").hidden = true; $("app").hidden = false;
-  $("hello").textContent = "Salam, " + me.name;
+  $("hello").textContent = "Hi, " + me.name;
   $("demoNote").hidden = !RR.demo;
   await load();
 }
@@ -167,7 +167,7 @@ async function load() {
   try {
     const r = await RR.call({ action: "list", code: me.code });
     items = r.classes;
-    $("status").textContent = "Last update: " + new Date().toLocaleTimeString([], { timeStyle: "short" });
+    $("status").textContent = "Last updated: " + new Date().toLocaleTimeString([], { timeStyle: "short" });
   } catch (err) {
     if (/code|access/i.test(err.message)) return logout(err.message);
     $("status").textContent = err.message;
@@ -180,21 +180,21 @@ const live = () => items.filter(v => v.state === "live" && v.end > Date.now()).s
 
 function render() {
   const now = Date.now(), L = live();
-  $("count").textContent = L.length ? L.length + " recording" : "";
+  $("count").textContent = L.length ? L.length + (L.length === 1 ? " recording" : " recordings") : "";
   $("list").innerHTML = L.length ? L.map(v => {
     const ms = v.end - now, pct = Math.max(0, Math.min(100, ms / (v.end - v.start) * 100)), low = ms < 6 * RR.H ? "low" : "";
     return `<button class="item" data-id="${esc(v.id)}" aria-current="${current === v.id}">
       <span class="wk">${esc(v.week || "Class")}</span>
-      <span><b>${esc(v.title)}</b><span class="t">${v.date ? `<span>${esc(v.date)}</span>` : ""}<span class="lft ${low}">${left(ms)} baqi</span></span></span>
+      <span><b>${esc(v.title)}</b><span class="t">${v.date ? `<span>${esc(v.date)}</span>` : ""}<span class="lft ${low}">${left(ms)} left</span></span></span>
       <span class="bar"><i class="${low}" style="width:${pct.toFixed(1)}%"></i></span></button>`;
-  }).join("") : `<div class="empty">Abhi koi recording available nahi.<br>Nayi recording open hote hi yahan nazar aayegi.</div>`;
+  }).join("") : `<div class="empty">No recordings are available right now.<br>New recordings will appear here as soon as they open.</div>`;
   const S = items.filter(v => v.state === "scheduled" && v.start > now).sort((a, b) => a.start - b.start);
   $("soonWrap").hidden = !S.length;
   $("soon").innerHTML = S.map(v => `<div class="item soon"><span class="wk">${esc(v.week || "Class")}</span>
-    <span><b>${esc(v.title)}</b><span class="t"><span>${esc(when(v.start))} se available</span></span></span></div>`).join("");
+    <span><b>${esc(v.title)}</b><span class="t"><span>Available from ${esc(when(v.start))}</span></span></span></div>`).join("");
   if (current) {
     const v = items.find(x => x.id === current);
-    if (!v || v.end <= now || v.state !== "live") { current = null; clearPlayer("Is recording ka waqt khatam ho gaya hai."); }
+    if (!v || v.end <= now || v.state !== "live") { current = null; clearPlayer("This recording is no longer available."); }
     else ring(v);
   }
 }
@@ -210,7 +210,7 @@ function ring(v) {
   const ms = v.end - Date.now(), f = Math.max(0, Math.min(1, ms / (v.end - v.start)));
   $("arc").style.strokeDashoffset = (226.2 * (1 - f)).toFixed(1);
   $("arc").style.stroke = ms < 6 * RR.H ? "var(--acc)" : "var(--teal)";
-  $("ringTxt").innerHTML = `<div>${esc(left(ms))}<small>baqi</small></div>`;
+  $("ringTxt").innerHTML = `<div>${esc(left(ms))}<small>left</small></div>`;
 }
 
 function watermark() {
@@ -226,18 +226,18 @@ function play(id) {
   const s = $("screen"), e = v.embed;
   s.className = "screen";
   let inner = "";
-  if (e.kind === "demo") inner = `<div class="ph"><div>Demo mode: yahan asal class ki video chalegi.<br>Upar aur darmiyan aap ka naam watermark ki tarah nazar aa raha hai.</div></div>`;
+  if (e.kind === "demo") inner = `<div class="ph"><div>Demo mode: the real class video will play here.<br>Your name appears across the video as a watermark.</div></div>`;
   else inner = `<iframe src="${esc(e.src)}" title="${esc(v.title)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  // Shields: Drive ka "pop-out" button aur YouTube ka title/logo link dhak dete hain
+  // Shields cover the Drive "pop-out" button and the YouTube title/logo links
   const shields = e.kind === "drive" ? `<div class="shield" style="top:0;right:0;width:72px;height:64px"></div>`
     : e.kind === "youtube" ? `<div class="shield" style="top:0;left:0;right:0;height:60px"></div><div class="shield" style="right:0;bottom:0;width:120px;height:46px"></div>` : "";
-  s.innerHTML = inner + watermark() + shields + `<button class="btn sm fsx" type="button" id="fsx">✕ Band karein</button>`;
+  s.innerHTML = inner + watermark() + shields + `<button class="btn sm fsx" type="button" id="fsx">✕ Close</button>`;
   $("fsx").onclick = exitFs;
   clearInterval(wmTimer);
   const move = () => { const b = $("wmMove"); if (b) { b.style.left = (5 + Math.random() * 60) + "%"; b.style.top = (12 + Math.random() * 70) + "%"; } };
   move(); wmTimer = setInterval(move, 7000);
   $("vTitle").textContent = v.title;
-  $("vSub").textContent = [v.week, v.date, "Band hogi: " + when(v.end)].filter(Boolean).join(" · ");
+  $("vSub").textContent = [v.week, v.date, "Closes: " + when(v.end)].filter(Boolean).join(" · ");
   $("meta").hidden = false;
   ring(v); render();
   RR.call({ action: "view", code: me.code, id }).catch(() => {});
@@ -266,10 +266,10 @@ $("list").addEventListener("click", e => { const b = e.target.closest("button.it
 
 $("gateForm").addEventListener("submit", async e => {
   e.preventDefault();
-  $("gateErr").textContent = ""; $("goBtn").disabled = true; $("goBtn").textContent = "Check ho raha hai…";
+  $("gateErr").textContent = ""; $("goBtn").disabled = true; $("goBtn").textContent = "Checking…";
   try { await login($("code").value); }
   catch (err) { $("gateErr").textContent = err.message; }
-  $("goBtn").disabled = false; $("goBtn").textContent = "Andar jayein";
+  $("goBtn").disabled = false; $("goBtn").textContent = "Sign in";
 });
 
 setInterval(() => { if (me) render(); }, 30e3);

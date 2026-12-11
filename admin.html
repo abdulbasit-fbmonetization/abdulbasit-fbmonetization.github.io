@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
     <input class="in" id="pass" type="password" autocomplete="current-password" required>
     <button class="btn acc" type="submit" id="goBtn">Login</button>
     <div class="err" id="gateErr" role="alert"></div>
-    <p id="gateDemo" hidden><span class="demo">Demo: koi bhi password likh dein</span></p>
+    <p id="gateDemo" hidden><span class="demo">Demo: any password works</span></p>
   </form>
 </div>
 
@@ -43,7 +43,7 @@
   <nav class="wrap tabs" role="tablist">
     <button role="tab" data-tab="classes" aria-selected="true">Recordings</button>
     <button role="tab" data-tab="students" aria-selected="false">Students</button>
-    <button role="tab" data-tab="views" aria-selected="false">Kis ne dekha</button>
+    <button role="tab" data-tab="views" aria-selected="false">Views</button>
   </nav>
 </header>
 
@@ -96,27 +96,27 @@ dialog h2{font-size:21px;margin-bottom:4px}
 </style>
 
 <main class="main wrap">
-  <p id="demoNote" hidden style="margin:0 0 14px"><span class="demo">Demo mode: tabdeeliyan sirf isi browser mein save hongi.</span></p>
+  <p id="demoNote" hidden style="margin:0 0 14px"><span class="demo">Demo mode: changes are saved in this browser only.</span></p>
 
   <!-- RECORDINGS -->
   <section data-panel="classes">
     <div class="cols">
       <form class="card form" id="addForm">
-        <h2>Nayi recording lagayein</h2>
-        <p class="hint">Pehle video <a id="folderLink" href="#" target="_blank" rel="noopener">Drive folder</a> mein upload karein, phir yahan chunein.</p>
-        <label class="l" for="fFile">Drive folder se video</label>
+        <h2>Add a recording</h2>
+        <p class="hint">Upload the video to the <a id="folderLink" href="#" target="_blank" rel="noopener">Drive folder</a> first, then select it here.</p>
+        <label class="l" for="fFile">Video from Drive folder</label>
         <select class="in" id="fFile"></select>
-        <p class="or">ya</p>
-        <label class="l" for="fLink">Video ka link (Drive ya YouTube)</label>
+        <p class="or">or</p>
+        <label class="l" for="fLink">Video link (Drive or YouTube)</label>
         <input class="in" id="fLink" placeholder="https://drive.google.com/file/d/…">
-        <label class="l" for="fTitle">Class ka title</label>
-        <input class="in" id="fTitle" required placeholder="Jaise: Reels ka algorithm">
+        <label class="l" for="fTitle">Class title</label>
+        <input class="in" id="fTitle" required placeholder="e.g. How the Reels algorithm works">
         <div class="row2">
           <div><label class="l" for="fWeek">Week</label><input class="in" id="fWeek" placeholder="Week 1"></div>
           <div><label class="l" for="fDate">Class no. / date</label><input class="in" id="fDate" placeholder="Class 4"></div>
         </div>
         <div id="addTimer"></div>
-        <button class="btn acc" type="submit" style="width:100%;margin-top:16px" id="addBtn">Save aur publish karein</button>
+        <button class="btn acc" type="submit" style="width:100%;margin-top:16px" id="addBtn">Save and publish</button>
         <div class="err" id="addErr" role="alert"></div>
       </form>
 
@@ -124,10 +124,10 @@ dialog h2{font-size:21px;margin-bottom:4px}
         <div class="toolbar">
           <h2>Recordings</h2>
           <div class="seg" id="filter">
-            <button type="button" data-f="all" aria-pressed="true">Sab</button>
+            <button type="button" data-f="all" aria-pressed="true">All</button>
             <button type="button" data-f="live" aria-pressed="false">Live</button>
             <button type="button" data-f="scheduled" aria-pressed="false">Scheduled</button>
-            <button type="button" data-f="closed" aria-pressed="false">Band</button>
+            <button type="button" data-f="closed" aria-pressed="false">Closed</button>
           </div>
         </div>
         <div class="cl" id="classList"></div>
@@ -139,28 +139,28 @@ dialog h2{font-size:21px;margin-bottom:4px}
   <section data-panel="students" hidden>
     <div class="cols">
       <form class="card form" id="stuForm">
-        <h2>Naya student</h2>
-        <p class="hint">Har student ko apna code milta hai. Wohi code video par uske naam ke saath watermark banta hai.</p>
-        <label class="l" for="sName">Naam</label>
+        <h2>Add a student</h2>
+        <p class="hint">Each student gets a personal code. Their name and number are shown on the video as a watermark.</p>
+        <label class="l" for="sName">Name</label>
         <input class="in" id="sName" required>
         <label class="l" for="sPhone">WhatsApp number</label>
         <input class="in" id="sPhone" inputmode="tel" placeholder="0300-1234567">
-        <button class="btn acc" type="submit" style="width:100%;margin-top:16px">Student add karein</button>
+        <button class="btn acc" type="submit" style="width:100%;margin-top:16px">Add student</button>
         <div class="err" id="stuErr" role="alert"></div>
       </form>
       <div>
         <div class="toolbar"><h2>Students <small class="muted" id="stuCount" style="font:500 14px Inter"></small></h2>
-          <input class="in" id="stuSearch" placeholder="Naam ya code dhoondein" style="max-width:260px"></div>
-        <div class="card tw" style="padding:4px 12px"><table class="stack"><thead><tr><th>Naam</th><th>Number</th><th>Code</th><th>Access</th><th></th></tr></thead><tbody id="stuBody"></tbody></table></div>
+          <input class="in" id="stuSearch" placeholder="Search name or code" style="max-width:260px"></div>
+        <div class="card tw" style="padding:4px 12px"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Code</th><th>Access</th><th></th></tr></thead><tbody id="stuBody"></tbody></table></div>
       </div>
     </div>
   </section>
 
   <!-- VIEWS -->
   <section data-panel="views" hidden>
-    <div class="toolbar"><h2>Kis ne kaunsi class dekhi</h2>
+    <div class="toolbar"><h2>Who watched what</h2>
       <select class="in" id="viewFilter" style="max-width:320px"></select></div>
-    <div class="card tw" style="padding:4px 12px"><table class="stack"><thead><tr><th>Waqt</th><th>Student</th><th>Code</th><th>Class</th></tr></thead><tbody id="viewBody"></tbody></table></div>
+    <div class="card tw" style="padding:4px 12px"><table class="stack"><thead><tr><th>Time</th><th>Student</th><th>Code</th><th>Class</th></tr></thead><tbody id="viewBody"></tbody></table></div>
   </section>
 </main>
 </div>
@@ -186,18 +186,18 @@ async function op(name, data, btn) {
   finally { if (btn) btn.disabled = false; }
 }
 
-/* ---------- Timer picker (24 / 48 / 72 / custom, abhi ya schedule) ---------- */
+/* ---------- Timer picker (24 / 48 / 72 / custom, now or scheduled) ---------- */
 function timerHTML(p, defHours) {
-  const opt = [24, 48, 72].map(h => `<label><input type="radio" name="${p}h" value="${h}" ${h === defHours ? "checked" : ""}><span>${h} ghante</span></label>`).join("");
-  return `<label class="l">Kitni der available rahe?</label>
+  const opt = [24, 48, 72].map(h => `<label><input type="radio" name="${p}h" value="${h}" ${h === defHours ? "checked" : ""}><span>${h} hours</span></label>`).join("");
+  return `<label class="l">How long should it stay available?</label>
   <div class="chips">${opt}<label><input type="radio" name="${p}h" value="custom"><span>Custom</span></label></div>
   <div id="${p}Custom" hidden class="row2" style="margin-top:8px">
-    <div><label class="l" for="${p}Hrs">Ghante</label><input class="in" id="${p}Hrs" type="number" min="1" step="1" placeholder="Jaise 12"></div>
-    <div><label class="l" for="${p}Until">ya is waqt tak</label><input class="in" id="${p}Until" type="datetime-local"></div>
+    <div><label class="l" for="${p}Hrs">Hours</label><input class="in" id="${p}Hrs" type="number" min="1" step="1" placeholder="e.g. 12"></div>
+    <div><label class="l" for="${p}Until">or until</label><input class="in" id="${p}Until" type="datetime-local"></div>
   </div>
-  <label class="l">Kab se?</label>
-  <div class="chips"><label><input type="radio" name="${p}s" value="now" checked><span>Abhi se</span></label><label><input type="radio" name="${p}s" value="later"><span>Schedule karein</span></label></div>
-  <div id="${p}Later" hidden style="margin-top:8px"><input class="in" id="${p}From" type="datetime-local" aria-label="Kab se available ho"></div>
+  <label class="l">Starting when?</label>
+  <div class="chips"><label><input type="radio" name="${p}s" value="now" checked><span>Now</span></label><label><input type="radio" name="${p}s" value="later"><span>Schedule</span></label></div>
+  <div id="${p}Later" hidden style="margin-top:8px"><input class="in" id="${p}From" type="datetime-local" aria-label="Available from"></div>
   <p class="hint" id="${p}Sum"></p>`;
 }
 function wireTimer(root, p) {
@@ -206,7 +206,7 @@ function wireTimer(root, p) {
     root.querySelector(`#${p}Custom`).hidden = !c;
     root.querySelector(`#${p}Later`).hidden = root.querySelector(`input[name=${p}s]:checked`).value !== "later";
     const t = readTimer(root, p, true);
-    root.querySelector(`#${p}Sum`).textContent = t.error ? "" : `Students ko ${when(t.start)} se ${when(t.end)} tak nazar aayegi.`;
+    root.querySelector(`#${p}Sum`).textContent = t.error ? "" : `Students will see it from ${when(t.start)} to ${when(t.end)}.`;
   };
   root.addEventListener("input", upd); root.addEventListener("change", upd); upd();
 }
@@ -214,15 +214,15 @@ function readTimer(root, p, quiet) {
   const later = root.querySelector(`input[name=${p}s]:checked`).value === "later";
   const fromV = root.querySelector(`#${p}From`).value;
   const start = later && fromV ? new Date(fromV).getTime() : Date.now();
-  if (later && !fromV) return { error: "Schedule ka waqt chunein." };
+  if (later && !fromV) return { error: "Choose a start time." };
   const hv = root.querySelector(`input[name=${p}h]:checked`)?.value;
   let end;
   if (hv === "custom") {
     const u = root.querySelector(`#${p}Until`).value, hrs = parseFloat(root.querySelector(`#${p}Hrs`).value);
     if (u) end = new Date(u).getTime(); else if (hrs > 0) end = start + hrs * H;
-    else return { error: "Custom ghante ya end time likhein." };
+    else return { error: "Enter custom hours or an end time." };
   } else end = start + Number(hv || 48) * H;
-  if (end <= start) return { error: "End time start ke baad hona chahiye." };
+  if (end <= start) return { error: "End time must be after the start time." };
   return { start, end };
 }
 
@@ -238,29 +238,29 @@ $("addForm").addEventListener("submit", async e => {
   e.preventDefault(); $("addErr").textContent = "";
   const fid = $("fFile").value, link = $("fLink").value.trim();
   const source = link || (fid ? "https://drive.google.com/file/d/" + fid + "/view" : "");
-  if (!source) return $("addErr").textContent = "Drive se video chunein ya link paste karein.";
+  if (!source) return $("addErr").textContent = "Select a video from Drive or paste a link.";
   const t = readTimer($("addForm"), "a"); if (t.error) return $("addErr").textContent = t.error;
   const ok = await op("saveClass", { source, title: $("fTitle").value.trim(), week: $("fWeek").value.trim(), date: $("fDate").value.trim(), start: t.start, end: t.end }, $("addBtn"));
-  if (ok) { ["fLink", "fTitle", "fDate"].forEach(id => $(id).value = ""); $("fFile").value = ""; toast("Recording publish ho gayi."); }
+  if (ok) { ["fLink", "fTitle", "fDate"].forEach(id => $(id).value = ""); $("fFile").value = ""; toast("Recording published."); }
 });
 
 function renderClasses() {
   const now = Date.now(), used = new Set(S.classes.map(c => c.source));
-  $("fFile").innerHTML = `<option value="">— Video chunein —</option>` + S.files.map(f =>
-    `<option value="${esc(f.id)}">${esc(f.name)} · ${(f.size / 1e9).toFixed(1)} GB${[...used].some(u => u.includes(f.id)) ? " (pehle se lagi hai)" : ""}</option>`).join("");
+  $("fFile").innerHTML = `<option value="">— Select a video —</option>` + S.files.map(f =>
+    `<option value="${esc(f.id)}">${esc(f.name)} · ${(f.size / 1e9).toFixed(1)} GB${[...used].some(u => u.includes(f.id)) ? " (already added)" : ""}</option>`).join("");
   $("folderLink").href = S.folderUrl || "#";
   const order = { live: 0, scheduled: 1, closed: 2 };
   const list = S.classes.filter(c => filter === "all" || c.state === filter)
     .sort((a, b) => order[a.state] - order[b.state] || (b.start || 0) - (a.start || 0));
   $("classList").innerHTML = list.length ? list.map(c => {
-    const st = c.state === "live" ? `<span class="badge b-live">Live · ${left(c.end - now)} baqi</span>`
-      : c.state === "scheduled" ? `<span class="badge b-scheduled">${esc(when(c.start))} se</span>`
-      : `<span class="badge b-closed">Band</span>`;
-    const main = c.state === "closed" ? `<button class="btn sm" data-a="open" data-id="${esc(c.id)}">Dobara kholein</button>`
-      : `<button class="btn sm ghost" data-a="open" data-id="${esc(c.id)}">Timer badlein</button><button class="btn sm acc" data-a="close" data-id="${esc(c.id)}">Abhi band karein</button>`;
-    return `<div class="card ci"><div><b>${esc(c.title)}</b><div class="t">${st}<span>${esc([c.week, c.date].filter(Boolean).join(" · "))}</span>${c.state !== "scheduled" && c.end ? `<span>${c.state === "live" ? "Band hogi" : "Band hui"}: ${esc(when(c.end))}</span>` : ""}</div></div>
-      <div class="acts">${main}<button class="btn sm ghost" data-a="edit" data-id="${esc(c.id)}">Edit</button><button class="btn sm ghost" data-a="remove" data-id="${esc(c.id)}" aria-label="List se hatayein">Hatayein</button></div></div>`;
-  }).join("") : `<div class="empty">${S.classes.length ? "Is filter mein koi recording nahi." : "Abhi koi recording nahi. Left form se pehli recording lagayein."}</div>`;
+    const st = c.state === "live" ? `<span class="badge b-live">Live · ${left(c.end - now)} left</span>`
+      : c.state === "scheduled" ? `<span class="badge b-scheduled">From ${esc(when(c.start))}</span>`
+      : `<span class="badge b-closed">Closed</span>`;
+    const main = c.state === "closed" ? `<button class="btn sm" data-a="open" data-id="${esc(c.id)}">Reopen</button>`
+      : `<button class="btn sm ghost" data-a="open" data-id="${esc(c.id)}">Change timer</button><button class="btn sm acc" data-a="close" data-id="${esc(c.id)}">Close now</button>`;
+    return `<div class="card ci"><div><b>${esc(c.title)}</b><div class="t">${st}<span>${esc([c.week, c.date].filter(Boolean).join(" · "))}</span>${c.state !== "scheduled" && c.end ? `<span>${c.state === "live" ? "Closes" : "Closed"}: ${esc(when(c.end))}</span>` : ""}</div></div>
+      <div class="acts">${main}<button class="btn sm ghost" data-a="edit" data-id="${esc(c.id)}">Edit</button><button class="btn sm ghost" data-a="remove" data-id="${esc(c.id)}" aria-label="Remove from list">Remove</button></div></div>`;
+  }).join("") : `<div class="empty">${S.classes.length ? "No recordings match this filter." : "No recordings yet. Use the form to add your first one."}</div>`;
 }
 $("filter").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -269,7 +269,7 @@ $("filter").addEventListener("click", e => {
 
 const dlg = $("dlg"), df = $("dlgForm");
 function dialog(html, onOk) {
-  df.innerHTML = html + `<div class="err" id="dErr"></div><div class="dact"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn acc" value="ok" id="dOk">Theek hai</button></div>`;
+  df.innerHTML = html + `<div class="err" id="dErr"></div><div class="dact"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn acc" value="ok" id="dOk">Confirm</button></div>`;
   df.onsubmit = async e => {
     if (e.submitter && e.submitter.value === "cancel") return;
     e.preventDefault();
@@ -281,27 +281,27 @@ $("classList").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const c = S.classes.find(x => x.id === b.dataset.id); if (!c) return;
   if (b.dataset.a === "open") {
-    dialog(`<h2>${c.state === "closed" ? "Dobara kholein" : "Timer badlein"}</h2><p class="hint">${esc(c.title)}</p>${timerHTML("d", 24)}`, async () => {
+    dialog(`<h2>${c.state === "closed" ? "Reopen recording" : "Change timer"}</h2><p class="hint">${esc(c.title)}</p>${timerHTML("d", 24)}`, async () => {
       const t = readTimer(df, "d"); if (t.error) return t.error;
-      return await op("open", { id: c.id, start: t.start, end: t.end }, $("dOk")) ? (toast("Recording students ke liye khul gayi."), true) : "";
+      return await op("open", { id: c.id, start: t.start, end: t.end }, $("dOk")) ? (toast("Recording is now open for students."), true) : "";
     });
     wireTimer(df, "d");
   }
   if (b.dataset.a === "close") {
-    dialog(`<h2>Abhi band karein?</h2><p>"${esc(c.title)}" foran students ki site se hat jayegi aur Drive mein video private ho jayegi. Video delete nahi hogi, baad mein dobara khol sakte hain.</p>`,
-      async () => await op("close", { id: c.id }, $("dOk")) ? (toast("Band kar di gayi."), true) : "");
+    dialog(`<h2>Close now?</h2><p>"${esc(c.title)}" will be removed from the student site right away and the Drive video will be made private. The video is not deleted; you can reopen it later.</p>`,
+      async () => await op("close", { id: c.id }, $("dOk")) ? (toast("Recording closed."), true) : "");
   }
   if (b.dataset.a === "remove") {
-    dialog(`<h2>List se hatayein?</h2><p>"${esc(c.title)}" panel aur site se hat jayegi. Video Drive mein private ho kar mehfooz rahegi, delete nahi hogi.</p>`,
-      async () => await op("removeClass", { id: c.id }, $("dOk")) ? (toast("Hata di gayi."), true) : "");
+    dialog(`<h2>Remove from list?</h2><p>"${esc(c.title)}" will be removed from the panel and the site. The video stays safe and private in Drive; it is not deleted.</p>`,
+      async () => await op("removeClass", { id: c.id }, $("dOk")) ? (toast("Recording removed."), true) : "");
   }
   if (b.dataset.a === "edit") {
-    dialog(`<h2>Recording edit karein</h2>
+    dialog(`<h2>Edit recording</h2>
       <label class="l" for="eT">Title</label><input class="in" id="eT" value="${esc(c.title)}" required>
       <div class="row2"><div><label class="l" for="eW">Week</label><input class="in" id="eW" value="${esc(c.week)}"></div>
       <div><label class="l" for="eD">Class no. / date</label><input class="in" id="eD" value="${esc(c.date)}"></div></div>
       <label class="l" for="eS">Video link</label><input class="in" id="eS" value="${esc(c.source)}" required>`, async () =>
-      await op("saveClass", { id: c.id, title: $("eT").value.trim(), week: $("eW").value.trim(), date: $("eD").value.trim(), source: $("eS").value.trim() }, $("dOk")) ? (toast("Save ho gaya."), true) : "");
+      await op("saveClass", { id: c.id, title: $("eT").value.trim(), week: $("eW").value.trim(), date: $("eD").value.trim(), source: $("eS").value.trim() }, $("dOk")) ? (toast("Saved."), true) : "");
   }
 });
 
@@ -313,15 +313,15 @@ function renderStudents() {
   $("stuCount").textContent = `(${S.students.filter(s => s.active).length} active / ${S.students.length})`;
   $("stuBody").innerHTML = list.length ? list.map(s => `<tr>
     <td>${esc(s.name)}</td><td style="white-space:nowrap">${esc(s.phone)}</td><td><code>${esc(s.code)}</code></td>
-    <td><label class="sw"><input type="checkbox" data-a="toggle" data-c="${esc(s.code)}" ${s.active ? "checked" : ""}>${s.active ? "On" : "Band"}</label></td>
-    <td><div class="acts"><button class="btn sm" data-a="msg" data-c="${esc(s.code)}">Message copy</button><button class="btn sm ghost" data-a="del" data-c="${esc(s.code)}">Hatayein</button></div></td></tr>`).join("")
-    : `<tr><td colspan="5" class="muted">Koi student nahi mila.</td></tr>`;
+    <td><label class="sw"><input type="checkbox" data-a="toggle" data-c="${esc(s.code)}" ${s.active ? "checked" : ""}>${s.active ? "On" : "Off"}</label></td>
+    <td><div class="acts"><button class="btn sm" data-a="msg" data-c="${esc(s.code)}">Copy message</button><button class="btn sm ghost" data-a="del" data-c="${esc(s.code)}">Remove</button></div></td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted">No students found.</td></tr>`;
 }
 $("stuSearch").addEventListener("input", renderStudents);
 $("stuForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (await op("saveStudent", { name: $("sName").value.trim(), phone: $("sPhone").value.trim() }, e.submitter)) {
-    $("sName").value = ""; $("sPhone").value = ""; toast("Student add ho gaya. Ab 'Message copy' se usay code bhej dein.");
+    $("sName").value = ""; $("sPhone").value = ""; toast("Student added. Use 'Copy message' to send them their code.");
   }
 });
 $("stuBody").addEventListener("change", e => {
@@ -331,24 +331,24 @@ $("stuBody").addEventListener("click", async e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const s = S.students.find(x => x.code === b.dataset.c); if (!s) return;
   if (b.dataset.a === "msg") {
-    const txt = `Assalam o Alaikum ${s.name}!\n\n${CONFIG.PORTAL_NAME} – class recordings yahan dekhein:\n${siteUrl()}\n\nAap ka personal code: ${s.code}\n\nYeh code sirf aap ke liye hai. Video par aap ka naam aata hai, is liye code ya video share na karein.`;
-    try { await navigator.clipboard.writeText(txt); toast("Message copy ho gaya. WhatsApp mein paste kar dein."); }
+    const txt = `Hi ${s.name}!\n\n${CONFIG.PORTAL_NAME} – watch class recordings here:\n${siteUrl()}\n\nYour personal code: ${s.code}\n\nThis code is only for you. Your name appears on the video, so please do not share the code or the video.`;
+    try { await navigator.clipboard.writeText(txt); toast("Message copied. Paste it into WhatsApp."); }
     catch (err) { dialog(`<h2>Message</h2><textarea class="in" rows="9" readonly>${esc(txt)}</textarea>`, async () => true); }
   }
   if (b.dataset.a === "del") {
-    dialog(`<h2>${esc(s.name)} ko hatayein?</h2><p>Is ka code foran kaam karna band kar dega. Sirf kuch dino ke liye rokna ho to "Access" ka tick hata dein.</p>`,
-      async () => await op("removeStudent", { code: s.code }, $("dOk")) ? (toast("Student hata diya."), true) : "");
+    dialog(`<h2>Remove ${esc(s.name)}?</h2><p>Their code will stop working immediately. To pause access for a while instead, untick "Access".</p>`,
+      async () => await op("removeStudent", { code: s.code }, $("dOk")) ? (toast("Student removed."), true) : "");
   }
 });
 
 /* ---------- Views ---------- */
 function renderViews() {
   const cur = $("viewFilter").value;
-  $("viewFilter").innerHTML = `<option value="">Sab classes</option>` + S.classes.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+  $("viewFilter").innerHTML = `<option value="">All classes</option>` + S.classes.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
   $("viewFilter").value = S.classes.some(c => c.id === cur) ? cur : "";
   const f = $("viewFilter").value, list = S.views.filter(v => !f || v.classId === f);
   $("viewBody").innerHTML = list.length ? list.map(v => `<tr><td style="white-space:nowrap">${esc(when(v.time))}</td><td>${esc(v.name)}</td><td><code>${esc(v.code)}</code></td><td>${esc(v.title)}</td></tr>`).join("")
-    : `<tr><td colspan="4" class="muted">Abhi koi record nahi.</td></tr>`;
+    : `<tr><td colspan="4" class="muted">No views yet.</td></tr>`;
 }
 $("viewFilter").addEventListener("change", renderViews);
 
@@ -360,7 +360,7 @@ document.querySelector(".tabs").addEventListener("click", e => {
 });
 function renderAll() { renderClasses(); renderStudents(); renderViews(); }
 setInterval(() => { if (pass) renderClasses(); }, 30e3);
-$("refresh").onclick = e => op("state", {}, e.currentTarget).then(ok => ok && toast("Taza data aa gaya."));
+$("refresh").onclick = e => op("state", {}, e.currentTarget).then(ok => ok && toast("Refreshed."));
 
 async function login(p) {
   pass = p;

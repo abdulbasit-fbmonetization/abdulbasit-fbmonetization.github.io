@@ -1,5 +1,5 @@
-/* Replay Room – website aur Google Apps Script ke darmiyan rabta.
-   API_URL khali ho to yeh demo data par chalta hai (sirf isi browser mein). */
+/* Replay Room – connects the website to the Google Apps Script backend.
+   If API_URL is empty it runs on demo data (stored in this browser only). */
 window.RR = (function () {
   const C = window.CONFIG || {};
   const demo = !C.API_URL;
@@ -10,37 +10,37 @@ window.RR = (function () {
     let r;
     try {
       r = await fetch(C.API_URL, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "text/plain;charset=utf-8" } });
-    } catch (e) { throw new Error("Internet ya server se rabta nahi ho saka. Dobara koshish karein."); }
-    const j = await r.json().catch(() => ({ ok: false, error: "Server ka jawab samajh nahi aaya." }));
-    if (!j.ok) throw new Error(j.error || "Kuch ghalat ho gaya.");
+    } catch (e) { throw new Error("Could not reach the server. Check your connection and try again."); }
+    const j = await r.json().catch(() => ({ ok: false, error: "Unexpected response from the server." }));
+    if (!j.ok) throw new Error(j.error || "Something went wrong.");
     return j;
   }
 
   /* ---------------- Demo mode ---------------- */
   function load() {
-    try { const s = JSON.parse(localStorage.getItem("rr_demo") || "null"); if (s) return s; } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem("rr_demo2") || "null"); if (s) return s; } catch (e) {}
     const now = Date.now();
     return {
       students: [{ code: "DEMO01", name: "Ali Raza", phone: "0300-1234567", active: true },
                  { code: "DEMO02", name: "Sana Malik", phone: "0321-7654321", active: true }],
       classes: [
-        { id: "c1", title: "Page setup aur niche selection", week: "Week 1", date: "Class 3", source: "demo-1", start: now - 6 * H, end: now + 42 * H },
-        { id: "c2", title: "Monetization eligibility ki sharait", week: "Week 1", date: "Class 2", source: "demo-2", start: now - 30 * H, end: now + 18 * H },
-        { id: "c3", title: "Reels ka algorithm kaise kaam karta hai", week: "Week 2", date: "Class 5", source: "demo-3", start: now - 44 * H, end: now + 4 * H },
-        { id: "c4", title: "Facebook page ki basic theory", week: "Week 1", date: "Class 1", source: "demo-4", start: now - 80 * H, end: now - 32 * H },
-        { id: "c5", title: "Content calendar banana", week: "Week 2", date: "Class 6", source: "demo-5", start: now + 20 * H, end: now + 68 * H }
+        { id: "c1", title: "Page setup and niche selection", week: "Week 1", date: "Class 3", source: "demo-1", start: now - 6 * H, end: now + 42 * H },
+        { id: "c2", title: "Monetization eligibility requirements", week: "Week 1", date: "Class 2", source: "demo-2", start: now - 30 * H, end: now + 18 * H },
+        { id: "c3", title: "How the Reels algorithm works", week: "Week 2", date: "Class 5", source: "demo-3", start: now - 44 * H, end: now + 4 * H },
+        { id: "c4", title: "Facebook page basics", week: "Week 1", date: "Class 1", source: "demo-4", start: now - 80 * H, end: now - 32 * H },
+        { id: "c5", title: "Building a content calendar", week: "Week 2", date: "Class 6", source: "demo-5", start: now + 20 * H, end: now + 68 * H }
       ],
-      files: [{ id: "demo-6", name: "Class-7 Copyright aur original content.mp4", size: 1.3e9, created: now - 2 * H },
+      files: [{ id: "demo-6", name: "Class-7 Copyright and original content.mp4", size: 1.3e9, created: now - 2 * H },
               { id: "demo-1", name: "Class-3 Page setup.mp4", size: 1.1e9, created: now - 7 * H }],
-      views: [{ time: now - 3 * H, code: "DEMO02", name: "Sana Malik", classId: "c1", title: "Page setup aur niche selection" }]
+      views: [{ time: now - 3 * H, code: "DEMO02", name: "Sana Malik", classId: "c1", title: "Page setup and niche selection" }]
     };
   }
-  function save(s) { try { localStorage.setItem("rr_demo", JSON.stringify(s)); } catch (e) {} }
+  function save(s) { try { localStorage.setItem("rr_demo2", JSON.stringify(s)); } catch (e) {} }
   const state = (c, now) => isNaN(c.start) || isNaN(c.end) ? "closed" : now < c.start ? "scheduled" : now < c.end ? "live" : "closed";
   function stu(s, code) {
     const x = s.students.find(v => v.code === String(code || "").trim().toUpperCase());
-    if (!x) throw new Error("Code ghalat hai. (Demo code: DEMO01)");
-    if (!x.active) throw new Error("Aap ka access band hai. Mentor se rabta karein.");
+    if (!x) throw new Error("Invalid code. (Demo code: DEMO01)");
+    if (!x.active) throw new Error("Your access has been disabled. Please contact your mentor.");
     return x;
   }
   async function mock(b) {
@@ -58,8 +58,8 @@ window.RR = (function () {
       save(s); return { ok: true };
     }
     if (b.action === "admin") {
-      if (!b.pass) throw new Error("Password likhein. (Demo mein koi bhi password chalega)");
-      const d = b.data || {}, find = id => { const c = s.classes.find(v => v.id === id); if (!c) throw new Error("Class nahi mili."); return c; };
+      if (!b.pass) throw new Error("Enter a password. (Any password works in demo mode)");
+      const d = b.data || {}, find = id => { const c = s.classes.find(v => v.id === id); if (!c) throw new Error("Recording not found."); return c; };
       if (b.op === "saveClass") {
         const c = d.id ? find(d.id) : { id: "c" + now };
         Object.assign(c, { title: d.title || "Class recording", week: d.week || "", date: d.date || "", source: d.source });
@@ -86,9 +86,9 @@ window.RR = (function () {
   /* ---------------- Shared helpers ---------------- */
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   function left(ms) {
-    if (ms <= 0) return "Khatam";
+    if (ms <= 0) return "Ended";
     const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / H), m = Math.floor(ms % H / 60e3);
-    return d ? `${d} din ${h}g` : h ? `${h}g ${m}m` : `${m} minute`;
+    return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m} min`;
   }
   const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   function brand() {
